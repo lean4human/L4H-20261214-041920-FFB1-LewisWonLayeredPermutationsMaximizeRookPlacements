@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "62766c54b36ba44a9cc271439701d911ece6fe726e301802733526802f634acb",
-      "source": {
-        "revision": "7f5f097f32602964537f71e189104863f32ac024",
-        "path": "README.md",
-        "sha256": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32",
-        "authors": [
-          "Joel Brewster Lewis",
-          "Robert Won"
-        ],
-        "locator": "Section Three dot Four, page seventeen, Conjecture Three dot Fourteen.",
-        "prior_credit": "Lewis and Won posed the conjecture and reported exhaustive computations for the first eight positive sizes."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every positive integer $n$ there is a permutation $w\\in S_n$ of the following form such that $C(v)\\le C(w)$ for every $v\\in S_n$?\n\n- For $n=1$, take the unique permutation as the degenerate case.\n- For $n\\ge 2$, there is a positive integer $m$ with $2m\\le n$ such that the permutation matrix of $w$ is block diagonal, with an anti-diagonal permutation matrix of size $m$ at each end and an identity matrix of size $n-2m$ in the middle. The middle block may be empty.\n\nThe degenerate case follows the paragraph immediately before the conjecture, where the authors include size one among the first eight sizes with a maximizer of the stated form.",
@@ -36,7 +23,44 @@
           "title": "Lewis 与 Won 关于达到最大车铺排数的分层排列猜想",
           "value": "该猜想询问对每个正尺寸，指定形状的分层排列族能否达到该尺寸所有排列网格的完整车铺排数的最大值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "单格黑盘的唯一完整铺排为空集，计数为一。两端块可以相接，此时中间单位阵为空。允许并列最大。",
+        "correspondence": {
+          "conclusion": "存在一种符合所述形状的排列，其完整铺排数不小于该尺寸任何排列网格的完整铺排数，并列时也满足。",
+          "correspondence": "一基排列网格和零基有限型有规范换基，有限白格子集及其行列段约束保持不变，端块逐索引反转保持排列矩阵形状。",
+          "definitions": "第三页规定完整铺排恰命中每个横纵白格段一次，第九页规定排列网格的黑格坐标，冻结目标逐项实现两条约定。",
+          "hypotheses": "尺寸为正。尺寸至少为二时两个正大小端块共用参数，两块所占总长至多为整个尺寸。",
+          "reviewer": "site-review-S-bVfRWTsI2g0j7OZCsF-hU3mE-TYTahgwt4aDcOUdY",
+          "scope": "保留逐尺寸的全局达到性，和三点十三的其他问法以及同篇有关计数刻画、值域、族内参数的一系列独立原问区分。",
+          "source_statement": "Lewis 与 Won 在论文第十七页猜想三点十四提出，每个尺寸都可由指定两端等大的分层排列达到铺排数最大值。"
+        },
+        "dependencies": "来源定位于论文第二节、第三点二节和第三点四节。冻结目标只导入 Mathlib，并在同一声明中定义白格段条件、计数和块形状。",
+        "domains": "尺寸是正自然数，候选及竞争者都是同尺寸的有限排列，完整铺排是有限白格集合，计数是自然数。",
+        "evidence": {
+          "audit_sha256": "32e5276a134c924919cfc1e23369a3045f995b3018099269002eca7e0773e85f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cf8cffa59a1dfc95191f6852b371b27147f4669a115396e137c0736fbc762d9"
+        },
+        "nonvacuity": "每个正尺寸有形状候选，尺寸一用唯一排列，其余尺寸可取大小为一的两端块。猜想的实质是其中是否有候选达到全局最大。",
+        "preparer": "site-publication-7f5f097f32602964537f71e189104863f32ac024",
+        "reviewer": "site-review-S-bVfRWTsI2g0j7OZCsF-hU3mE-TYTahgwt4aDcOUdY",
+        "source_sha256": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32",
+        "target_digest": "62766c54b36ba44a9cc271439701d911ece6fe726e301802733526802f634acb"
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Section Three dot Four, page seventeen, Conjecture Three dot Fourteen.",
+        "path": "README.md",
+        "prior_credit": "Lewis and Won posed the conjecture and reported exhaustive computations for the first eight positive sizes.",
+        "revision": "7f5f097f32602964537f71e189104863f32ac024",
+        "sha256": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32"
+      },
+      "state": "ready",
+      "target_digest": "62766c54b36ba44a9cc271439701d911ece6fe726e301802733526802f634acb"
     }
   }
 }
