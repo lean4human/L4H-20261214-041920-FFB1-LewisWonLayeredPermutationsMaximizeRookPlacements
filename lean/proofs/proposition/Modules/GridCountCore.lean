@@ -571,4 +571,21 @@ theorem Verified.sound [Fintype α] [DecidableRel E] {ops : List (Bool × ℕ)}
         simp only [fits,Bool.and_eq_true,beq_iff_eq] at h
         exact correct_col b (ih h.2) (h.1.symm ▸ ok)
 
+abbrev Record := (Bool × ℕ) × Table
+
+def firstTable (xs : List Record) := (xs.head?.map Prod.snd).getD finalTable
+
+def verifiedSteps : List Record → Bool
+  | [] => true
+  | ((b,m),t) :: xs => validStep b m t (firstTable xs) && verifiedSteps xs
+
+theorem verify_all (xs : List Record) (ok : verifiedSteps xs = true) :
+    Verified (xs.map Prod.fst) (firstTable xs) := by
+  induction xs with
+  | nil => exact Verified.done
+  | cons x xs ih =>
+    rcases x with ⟨⟨b,m⟩,t⟩
+    rw [verifiedSteps, Bool.and_eq_true] at ok
+    exact Verified.more (ih ok.2) ok.1
+
 end RookGraph
