@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "尺寸一保留在外层范围内，尺寸零由正性条件排除，尺寸二进入端块分支。",
+      "clause": "positive-size",
+      "conclusion": "在每一正尺寸内选出的排列还须同时满足对应形状条件和全局最大性条件。",
+      "definitions": "固定大小的有限型表示同一组行列编号，其自双射与论文中的对称群逐一对应。",
+      "dependencies": "量词和排列类型使用 Mathlib 的自然数、有限型及等价，定义均可在冻结文件内追踪。",
+      "hypotheses": "正性条件把尺寸限定为从一开始的整数，和猜想前同页穷举的起点一致。",
+      "nonvacuity": "每一个正尺寸都存在恒等排列，它在尺寸至少为二时可取单位大小端块作为形状候选。",
+      "quantifiers": "每一个正自然数尺寸都受外层全称量词约束，并允许候选排列随尺寸变化。",
+      "scope_and_credit": "对应 Lewis 和 Won 第十七页猜想三点十四的逐尺寸断言，作者归属见该页与论文首页。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "黑格临边时空侧不施加命中条件，尺寸一时两方向都没有白格段，空集独自满足完整性。",
+      "clause": "permutation-grid-and-count",
+      "conclusion": "有限格集的子类型恰与完整非攻击铺排一一对应，其基数给出论文所比较的铺排数。",
+      "definitions": "行内黑格由排列值确定，列内黑格由逆排列值确定，因而两侧严格区间正是连续白格段。",
+      "dependencies": "纸面定义来自第三页第二节及第九页第三点二节，冻结目标使用有限格集和子类型基数直接表达。",
+      "hypotheses": "每行和每列各有一个黑格，存在白格时才对相应一侧施加存在且唯一的车位条件。",
+      "nonvacuity": "基数对象由有限网格的有限格集构成，尺寸一的计数为一，论文命题三点三给出所有正尺寸的存在性。",
+      "quantifiers": "每个入选格须为白格，每一行和每一列的两个潜在白格段均接受独立的检查。",
+      "scope_and_credit": "计数遵循 Lewis 和 Won 在全文约定的完整铺排用法，涵盖每个横向与纵向的极大白格段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "作者用两端块描述整个有限计算段，冻结题面据其尺寸范围明确写出单格的退化约定。",
+      "clause": "size-one",
+      "conclusion": "唯一排列的铺排数为一且达到全局最大值，这把同页的单格例落实到冻结命题。",
+      "definitions": "单元素有限型的恒等自双射是唯一排列，唯一的格子为黑，唯一完整铺排是空集。",
+      "dependencies": "此处依赖论文的穷举起点、完整铺排定义及第三点三命题的尺寸一基例。",
+      "hypotheses": "该分支的尺寸等式使其仅在尺寸一适用，同页穷举把此尺寸列入最初八例。",
+      "nonvacuity": "由单元素排列和空格集给出直接见证，对唯一竞争者的比较由等号达到。",
+      "quantifiers": "尺寸一是正尺寸全称量词下的单独分支，同时承受对该尺寸所有排列的计数比较。",
+      "scope_and_credit": "作者提供了尺寸一的计数与适用范围，题面和形式化把其中隐含的单块情况写成单独分支。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当两倍块大小等于尺寸时两个端块相接且中段为空，块大小为一时退化成各索引固定。",
+      "clause": "equal-end-blocks",
+      "conclusion": "前后反对角块共享同一大小，剩余的每一行固定，等价于中间为单位阵。",
+      "definitions": "前段逆序取值，尾段在起点偏移后逆序取值，中部固定各索引，给出两端反对角的分块对角矩阵。",
+      "dependencies": "逐点定义使用从零开始的有限型索引，论文的一基排列矩阵经统一换基得到同一个块形状。",
+      "hypotheses": "正块大小与两倍块大小不超过尺寸共同保证两端区间足够且互不重叠。",
+      "nonvacuity": "对任意至少为二的尺寸，取块大小为一即可得到合法形状，达到性仍由全局比较表达。",
+      "quantifiers": "每个至少为二的尺寸可以各选一个正块大小，同一个参数约束两端，并对全部行索引逐点确定排列。",
+      "scope_and_credit": "对应原文形状记号的两个相同端块及中间的单元块，也符合原文计数公式的中段长度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非严格不等式允许并列，尺寸二的恒等排列和逆序排列均有一套完整铺排。",
+      "clause": "global-attainment",
+      "conclusion": "候选自身达到其计数，该计数又是所有竞争者的上界，所以表达的是可达到的全局最大值。",
+      "definitions": "候选和竞争者使用同一完整铺排计数定义，且两者都取自同一个有限对称群。",
+      "dependencies": "原文在猜想紧前把极值定义为全排列上的最大值，三点十五和三点十六只提供指定族内的资料。",
+      "hypotheses": "块形状约束只施加于候选排列，比较范围包含同尺寸的全体排列网格。",
+      "nonvacuity": "候选属于比较所用的有限对称群。若猜想失败，则某个尺寸的每个允许候选都被某个竞争者严格超过。",
+      "quantifiers": "先为指定尺寸选择一个满足形状的候选，再与该尺寸的每一个排列逐一比较。",
+      "scope_and_credit": "保留猜想三点十四的存在性及其归属。三点十三另外询问全体最大者、最大值数值和渐近行为。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cf8cffa59a1dfc95191f6852b371b27147f4669a115396e137c0736fbc762d9",
+  "repository": "lean4human/L4H-20261214-041920-FFB1-LewisWonLayeredPermutationsMaximizeRookPlacements",
+  "reviewer_operation": "site-review-S-bVfRWTsI2g0j7OZCsF-hU3mE-TYTahgwt4aDcOUdY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第十七页的猜想及其紧前计算段给出全称尺寸范围和端块形状，第三页与第九页给出精确的网格和铺排定义。逐式核对后，冻结原稿和 Lean 保留了存在合格候选及其对同尺寸所有排列的非严格比较。尺寸一的空铺排与作者报告的计数相符，尺寸至少为二的块条件由原文形状逐索引给出。证真可给出每个尺寸的全局达到者，否证可排除某一尺寸所有合格候选的全局达到性。",
+  "source_digest": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32",
+  "target_id": "proposition"
+}
