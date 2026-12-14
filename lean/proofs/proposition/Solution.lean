@@ -1,13 +1,6 @@
 import Target
 import GridCountCore
-import Board2
-import Board3
-import Board4
-import Board5
-import Board6
-import Board7
-import Board8
-import Board9
+import GridCertificates
 
 abbrev GridSlot (n : ℕ) := Fin n × Bool
 
