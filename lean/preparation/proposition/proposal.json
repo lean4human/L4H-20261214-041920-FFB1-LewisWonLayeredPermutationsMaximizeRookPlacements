@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$ there is a permutation $w\\in S_n$",
+      "id": "positive-size",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ∃ w : Equiv.Perm (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the permutations of $\\{1,\\dots,n\\}$. For $w\\in S_n$, the black cells of $\\operatorname{Grid}(w)$ are exactly the cells $(i,w(i))$. A complete non-attacking rook placement is a set of white cells that meets each maximal nonempty contiguous run of white cells in a row or column exactly once. Let $C(w)$ be the number of these placements.",
+      "id": "permutation-grid-and-count",
+      "lean_fragment": "  let hasOneRookOnEachSide (n : ℕ) (black : Fin n) (hasRook : Fin n → Prop) : Prop :=\n    ((∃ i : Fin n, i < black) → ∃! i : Fin n, i < black ∧ hasRook i) ∧\n    ((∃ i : Fin n, black < i) → ∃! i : Fin n, black < i ∧ hasRook i)\n  let isCompletePlacement (n : ℕ) (w : Equiv.Perm (Fin n))\n      (rooks : Finset (Fin n × Fin n)) : Prop :=\n    (∀ p ∈ rooks, p.2 ≠ w p.1) ∧\n    (∀ row : Fin n, hasOneRookOnEachSide n (w row)\n      (fun col => (row, col) ∈ rooks)) ∧\n    (∀ col : Fin n, hasOneRookOnEachSide n (w.symm col)\n      (fun row => (row, col) ∈ rooks))\n  let rookCount (n : ℕ) (w : Equiv.Perm (Fin n)) : ℕ :=\n    Nat.card {rooks : Finset (Fin n × Fin n) // isCompletePlacement n w rooks}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n=1$, take the unique permutation as the degenerate case.",
+      "id": "size-one",
+      "lean_fragment": "(n = 1 ∧ w = Equiv.refl (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n\\ge 2$, there is a positive integer $m$ with $2m\\le n$ such that the permutation matrix of $w$ is block diagonal, with an anti-diagonal permutation matrix of size $m$ at each end and an identity matrix of size $n-2m$ in the middle. The middle block may be empty.",
+      "id": "equal-end-blocks",
+      "lean_fragment": "  let hasBalancedEndBlocks (n : ℕ) (w : Equiv.Perm (Fin n)) : Prop :=\n    ∃ m : ℕ, 0 < m ∧ 2 * m ≤ n ∧\n      ∀ i : Fin n,\n        (w i).val =\n          if i.val < m then\n            m - 1 - i.val\n          else if n - m ≤ i.val then\n            (n - m) + (n - 1 - i.val)\n          else\n            i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $C(v)\\le C(w)$ for every $v\\in S_n$",
+      "id": "global-attainment",
+      "lean_fragment": "(∀ v : Equiv.Perm (Fin n), rookCount n v ≤ rookCount n w)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7f5f097f32602964537f71e189104863f32ac024",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the single square convention explicit and counts complete placements by requiring one rook in every nonempty row and column segment.",
+      "credit": "Joel Brewster Lewis and Robert Won posed the conjecture and reported exhaustive computations for the first eight positive sizes.",
+      "motivation": "The conjecture asks whether a simple layered family always contains a grid with the most complete rook placements at its size.",
+      "statement": "Is it true that for every positive integer $n$ there is a permutation $w\\in S_n$ of the following form such that $C(v)\\le C(w)$ for every $v\\in S_n$?\n\n- For $n=1$, take the unique permutation as the degenerate case.\n- For $n\\ge 2$, there is a positive integer $m$ with $2m\\le n$ such that the permutation matrix of $w$ is block diagonal, with an anti-diagonal permutation matrix of size $m$ at each end and an identity matrix of size $n-2m$ in the middle. The middle block may be empty.\n\nThe degenerate case follows the paragraph immediately before the conjecture, where the authors include size one among the first eight sizes with a maximizer of the stated form.",
+      "title": "Lewis and Won’s Conjecture on Layered Permutations Maximizing Rook Placements"
+    },
+    "zh": {
+      "contribution": "形式化明确写出单格的退化情形，并用每个非空横向和纵向白格段各有一辆车来定义完整铺排。",
+      "credit": "乔尔·布鲁斯特·刘易斯和罗伯特·沃恩提出这一猜想，并报告了前八个正尺寸的穷举结果。",
+      "motivation": "该猜想询问一种形状简单的分层排列，能否在每个正尺寸达到排列网格的完整车铺排数最大值。",
+      "statement": "是否对每个正整数 $n$，都存在一个具有下述形状的排列 $w\\in S_n$，使得每个 $v\\in S_n$ 都满足 $C(v)\\le C(w)$？\n\n- 当 $n=1$ 时，取唯一的排列作为退化情形。\n- 当 $n\\ge 2$ 时，存在满足 $2m\\le n$ 的正整数 $m$，使 $w$ 的排列矩阵为分块对角矩阵。两端各为大小 $m$ 的反对角排列矩阵，中间为大小 $n-2m$ 的单位阵。中间块可以为空。\n\n退化情形依据猜想紧前一段。作者把尺寸一纳入前八个尺寸，并称这些尺寸都有一个达到最大车铺排数且具有所述形状的排列。",
+      "title": "Lewis 与 Won 关于达到最大车铺排数的分层排列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-041920-FFB1-LewisWonLayeredPermutationsMaximizeRookPlacements",
+  "review_scope": {
+    "boundary_cases": "单格黑盘的唯一完整铺排为空集，计数为一。两端块可以相接，此时中间单位阵为空。允许并列最大。",
+    "correspondence": {
+      "conclusion": "存在一种符合所述形状的排列，其完整铺排数不小于该尺寸任何排列网格的完整铺排数，并列时也满足。",
+      "correspondence": "一基排列网格和零基有限型有规范换基，有限白格子集及其行列段约束保持不变，端块逐索引反转保持排列矩阵形状。",
+      "definitions": "第三页规定完整铺排恰命中每个横纵白格段一次，第九页规定排列网格的黑格坐标，冻结目标逐项实现两条约定。",
+      "hypotheses": "尺寸为正。尺寸至少为二时两个正大小端块共用参数，两块所占总长至多为整个尺寸。",
+      "reviewer": "site-review-S-bVfRWTsI2g0j7OZCsF-hU3mE-TYTahgwt4aDcOUdY",
+      "scope": "保留逐尺寸的全局达到性，和三点十三的其他问法以及同篇有关计数刻画、值域、族内参数的一系列独立原问区分。",
+      "source_statement": "Lewis 与 Won 在论文第十七页猜想三点十四提出，每个尺寸都可由指定两端等大的分层排列达到铺排数最大值。"
+    },
+    "dependencies": "来源定位于论文第二节、第三点二节和第三点四节。冻结目标只导入 Mathlib，并在同一声明中定义白格段条件、计数和块形状。",
+    "domains": "尺寸是正自然数，候选及竞争者都是同尺寸的有限排列，完整铺排是有限白格集合，计数是自然数。",
+    "nonvacuity": "每个正尺寸有形状候选，尺寸一用唯一排列，其余尺寸可取大小为一的两端块。猜想的实质是其中是否有候选达到全局最大。",
+    "preparer": "site-publication-7f5f097f32602964537f71e189104863f32ac024",
+    "reviewer": "site-review-S-bVfRWTsI2g0j7OZCsF-hU3mE-TYTahgwt4aDcOUdY",
+    "source_sha256": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32",
+    "target_digest": "62766c54b36ba44a9cc271439701d911ece6fe726e301802733526802f634acb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel Brewster Lewis",
+      "Robert Won"
+    ],
+    "locator": "Section Three dot Four, page seventeen, Conjecture Three dot Fourteen.",
+    "path": "README.md",
+    "prior_credit": "Lewis and Won posed the conjecture and reported exhaustive computations for the first eight positive sizes.",
+    "revision": "7f5f097f32602964537f71e189104863f32ac024",
+    "sha256": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32"
+  },
+  "source_digest": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32",
+  "sources": {
+    "README.md": {
+      "sha256": "d91a9efa62f3e57629ee4c44f98e507980b0fe66f5ebac7d9c465ecfec292a32"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(\n  let hasOneRookOnEachSide (n : ℕ) (black : Fin n) (hasRook : Fin n → Prop) : Prop :=\n    ((∃ i : Fin n, i < black) → ∃! i : Fin n, i < black ∧ hasRook i) ∧\n    ((∃ i : Fin n, black < i) → ∃! i : Fin n, black < i ∧ hasRook i)\n  let isCompletePlacement (n : ℕ) (w : Equiv.Perm (Fin n))\n      (rooks : Finset (Fin n × Fin n)) : Prop :=\n    (∀ p ∈ rooks, p.2 ≠ w p.1) ∧\n    (∀ row : Fin n, hasOneRookOnEachSide n (w row)\n      (fun col => (row, col) ∈ rooks)) ∧\n    (∀ col : Fin n, hasOneRookOnEachSide n (w.symm col)\n      (fun row => (row, col) ∈ rooks))\n  let rookCount (n : ℕ) (w : Equiv.Perm (Fin n)) : ℕ :=\n    Nat.card {rooks : Finset (Fin n × Fin n) // isCompletePlacement n w rooks}\n  let hasBalancedEndBlocks (n : ℕ) (w : Equiv.Perm (Fin n)) : Prop :=\n    ∃ m : ℕ, 0 < m ∧ 2 * m ≤ n ∧\n      ∀ i : Fin n,\n        (w i).val =\n          if i.val < m then\n            m - 1 - i.val\n          else if n - m ≤ i.val then\n            (n - m) + (n - 1 - i.val)\n          else\n            i.val\n  ∀ n : ℕ, 0 < n →\n    ∃ w : Equiv.Perm (Fin n),\n      ((n = 1 ∧ w = Equiv.refl (Fin n)) ∨ (2 ≤ n ∧ hasBalancedEndBlocks n w)) ∧\n      (∀ v : Equiv.Perm (Fin n), rookCount n v ≤ rookCount n w)\n)\n)\n",
+    "state": "preparing",
+    "target_digest": "62766c54b36ba44a9cc271439701d911ece6fe726e301802733526802f634acb"
+  },
+  "target_id": "proposition"
+}
